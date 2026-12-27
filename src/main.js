@@ -306,6 +306,14 @@ music.addEventListener("error", () => {
 
 music.volume = targetVolume;
 tryPlayFirstSong();
+music.addEventListener("canplay", () => {
+  if (currentSong === "first") {
+    songStatus.textContent = "AVANT TOI";
+  }
+  if (currentSong === "second") {
+    songStatus.textContent = "SECOND SONG";
+  }
+}, { once: true });
 
 const firstInteraction = () => {
   if (currentSong === "first" && music.paused) tryPlayFirstSong();
